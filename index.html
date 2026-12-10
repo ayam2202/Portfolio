@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Amna — Portfolio</title>
+<meta name="claude:search" content="A three-page portfolio website for a visual communication design student: a bright cover with a glowing magenta name over magenta, cyan and yellow gradients, an about page with photo, resume and cover letter previews, pitch video and contact, and a portfolio of posters, typography, character design, digital art and 3D animation that open in a viewer.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500&family=Rubik:wght@900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--cream:#faf5ee;--card:#fffdf9;--ink:#2a1d24;--muted:#7b6b72;--mag:#b0125f;--line:#e8dcd6;--serif:'Cormorant Garamond',Georgia,serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
+body{margin:0;background:var(--cream);color:var(--ink);font:300 16px/1.75 Jost,system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--cream)}
+img,video{max-width:100%;display:block}a{color:inherit}
+:focus-visible{outline:2px solid var(--mag);outline-offset:3px}
+h1,h2,h3{font-family:var(--serif);font-weight:600;margin:0;line-height:1.05}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;display:flex;justify-content:space-between;align-items:center;padding:1.1rem clamp(1.2rem,5vw,4rem);background:rgba(250,245,238,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.brand{font:italic 500 1.6rem var(--serif);text-decoration:none}
+.links{display:flex;gap:2rem;list-style:none;margin:0;padding:0}
+.links a{text-decoration:none;font-weight:400;letter-spacing:.04em;padding-bottom:3px;border-bottom:1px solid transparent}
+.links a.on{color:var(--mag);border-color:var(--mag)}
+.view{display:none;min-height:calc(100vh - 70px)}.view.on{display:block}
+.wrap{max-width:1100px;margin:0 auto;padding:clamp(3rem,8vw,6rem) clamp(1.2rem,5vw,4rem)}
+.kicker{color:var(--mag);font-weight:500;letter-spacing:.08em;font-size:.85rem;margin:0 0 .8rem}
+h2{font-size:clamp(2.6rem,7vw,4.4rem);margin-bottom:2rem}
+.btn{display:inline-block;padding:.85rem 1.7rem;border:1px solid var(--ink);border-radius:999px;text-decoration:none;font-weight:400;transition:background .2s,color .2s}
+.btn:hover,.btn.fill{background:var(--ink);color:var(--cream)}
+/* home */
+#home{position:relative;overflow:hidden}
+.glow{position:absolute;inset:-10%;filter:blur(80px);opacity:.55;background:radial-gradient(28% 32% at 75% 30%,#e0408f,transparent 70%),radial-gradient(26% 30% at 25% 70%,#8a4fd0,transparent 70%),radial-gradient(22% 24% at 60% 85%,#f4a87c,transparent 70%);pointer-events:none}
+.cover{position:relative;min-height:calc(100vh - 70px);display:grid;align-content:center;justify-items:center;text-align:center;padding:2rem}
+.cover h1{font-size:clamp(4.5rem,17vw,12rem);font-style:italic;letter-spacing:-.01em}
+.cover .sub{display:flex;gap:2.5rem;flex-wrap:wrap;justify-content:center;margin:1.2rem 0 2.4rem;color:var(--muted)}
+.cover .acts{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center}
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,340px) 1fr;gap:clamp(2rem,6vw,5rem);align-items:start}
+@media(max-width:760px){.about{grid-template-columns:1fr}}
+.photo{aspect-ratio:4/5;border-radius:200px 200px 8px 8px;overflow:hidden;background:linear-gradient(160deg,#f2c4da,#d9c6ef);display:grid;place-items:center;color:var(--mag)}
+.photo img{width:100%;height:100%;object-fit:cover}
+.about p{max-width:60ch;margin:0 0 1rem}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.5rem;margin-top:2rem;padding-top:2rem;border-top:1px solid var(--line)}
+.facts h3{font-size:1.4rem;margin-bottom:.4rem}.facts p{margin:0;color:var(--muted)}
+.block{margin-top:clamp(3rem,7vw,5rem)}
+.block h3.t{font-size:clamp(1.9rem,4vw,2.6rem);margin-bottom:1.4rem}
+.docs{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem}
+.doc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1.6rem}
+.doc h4{font:500 1.5rem var(--serif);margin:0 0 .3rem}.doc p{margin:0 0 1.2rem;color:var(--muted)}
+.doc .acts{display:flex;gap:.7rem;flex-wrap:wrap}
+.vid{aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:linear-gradient(120deg,#2a1d24,#5b2346);color:#f3dfe8;display:grid;place-items:center}
+.vid video{width:100%;height:100%}
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.5rem}
+.contact a{display:block;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1.4rem 1.6rem}
+.contact small{color:var(--muted);display:block}.contact span{font:500 1.6rem var(--serif);overflow-wrap:anywhere}
+.contact a:hover{border-color:var(--mag)}
+/* portfolio */
+.cat{margin-bottom:clamp(3rem,7vw,5rem)}
+.cat-h{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:.6rem;margin-bottom:1.4rem}
+.cat-h h3{font-size:clamp(1.8rem,4vw,2.4rem)}.cat-h small{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:1.4rem}
+.work{border:0;padding:0;background:none;text-align:left;cursor:pointer;font:inherit;color:inherit}
+.th{aspect-ratio:4/5;border-radius:8px;overflow:hidden;background:linear-gradient(160deg,#f2c4da,#e4d6f2);display:grid;place-items:center;color:var(--mag)}
+.th img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.work:hover .th img{transform:scale(1.04)}
+.work b{display:block;margin-top:.7rem;font:500 1.25rem var(--serif)}
+/* viewer */
+dialog{border:0;padding:0;background:var(--cream);color:var(--ink);width:min(1100px,94vw);max-height:92vh;border-radius:12px}
+dialog::backdrop{background:rgba(42,29,36,.75)}
+.lb{display:grid;grid-template-columns:1.5fr 1fr;max-height:92vh}
+@media(max-width:780px){.lb{grid-template-columns:1fr;overflow:auto}}
+.stage{background:#1f161b;display:grid;align-content:center;gap:.8rem;padding:1rem;min-height:320px}
+.stage .main{width:100%;max-height:70vh;object-fit:contain}
+.stage .ph{aspect-ratio:4/3;display:grid;place-items:center;color:#f3dfe8}
+.thumbs{display:flex;gap:.5rem;overflow-x:auto}
+.thumbs button{flex:none;width:64px;height:64px;padding:0;border:2px solid transparent;border-radius:6px;overflow:hidden;cursor:pointer;background:none}
+.thumbs button[aria-current="true"]{border-color:#fff}.thumbs img{width:100%;height:100%;object-fit:cover}
+.panel{padding:2rem;overflow:auto}
+.panel h3{font-size:2.2rem;margin-bottom:.4rem}.panel dt{font-weight:500;margin-top:1.1rem}.panel dd{margin:0;color:var(--muted)}
+.x{position:absolute;top:.6rem;right:.8rem;background:var(--cream);border:0;border-radius:50%;width:38px;height:38px;font-size:1.4rem;cursor:pointer;color:var(--ink);z-index:2}
+footer{text-align:center;padding:2rem;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line)}
+@media(max-width:560px){.links{gap:1.1rem;font-size:.92rem}.brand{font-size:1.3rem}}
+
+:root{--cyan:#1fb8cc;--sun:#ffbf3c;--blue:#4b4fe0}
+.glow{opacity:.75;background:radial-gradient(30% 34% at 78% 28%,#ff2e93,transparent 70%),radial-gradient(28% 32% at 20% 70%,var(--cyan),transparent 70%),radial-gradient(24% 26% at 62% 88%,var(--sun),transparent 70%),radial-gradient(20% 22% at 30% 20%,#8a4fd0,transparent 70%)}
+.name{font:900 clamp(6rem,24vw,15rem)/.85 Rubik,sans-serif;margin:0;color:#e01384;letter-spacing:-.02em;text-shadow:0 0 4px #ff2e93,0 0 18px var(--blue),0 0 42px var(--blue);background:repeating-linear-gradient(135deg,#ff2e93 0 3px,#c0107a 3px 6px);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 10px rgba(75,79,224,.6))}
+.cover .kicker{font-size:1rem}
+.cat-h h3::before{content:"";display:inline-block;width:.55em;height:.55em;border-radius:50%;background:var(--c);margin-right:.4em;vertical-align:middle}
+.cat:nth-of-type(1){--c:#ff2e93}.cat:nth-of-type(2){--c:var(--cyan)}.cat:nth-of-type(3){--c:var(--sun)}.cat:nth-of-type(4){--c:#8a4fd0}.cat:nth-of-type(5){--c:#e8562a}
+.th{position:relative}.th .tag{position:absolute;left:.6rem;top:.6rem;background:var(--cream);border-radius:999px;padding:.1rem .6rem;font-size:.75rem}
+.th img{object-fit:cover}
+.doc img{width:100%;aspect-ratio:1/1.3;object-fit:cover;object-position:top;border:1px solid var(--line);border-radius:6px;margin-bottom:1rem}
+.stage video{width:100%;max-height:70vh}
+.panel a.lnk{color:var(--mag);font-weight:500}
+.band{height:6px;background:linear-gradient(90deg,#ff2e93,#8a4fd0,var(--cyan),var(--sun))}
+</style></head><body>
+<div id="app"></div>
+<dialog id="dlg"><button class="x" id="close" aria-label="Close">×</button><div class="lb"><div class="stage" id="stage"></div><div class="panel" id="panel"></div></div></dialog>
+<script>
+/* EDIT YOUR WEBSITE HERE. Files live in the "media" folder. */
+const SITE={
+ name:"Amna", fullName:"Amna binti Yusran", year:"2026", field:"Visual Communication Design", school:"SeoulTech, Seoul",
+ photo:"media/me.jpg", video:"",
+ resume:"media/Resume.pdf", resumePreview:"media/resume-1.jpg",
+ coverLetter:"media/Cover-Letter.pdf", coverPreview:"media/cover-letter.jpg",
+ phone:"010-3088-5546", phoneIntl:"+821030885546", email:"amna.yus05@gmail.com",
+ instagram:{handle:"@Ymchim",url:"https://www.instagram.com/ymchim/"},
+ about:["I’m Amna, a sophomore Visual Communication Design student at Seoul National University of Science and Technology (SeoulTech), and I hold a Diploma in Animation.",
+  "I love work where illustration, typography and motion meet: posters, character design, editorial layouts, digital art and 3D. My goal is to become a concept artist in the game industry, building my skills through design and marketing roles along the way.",
+  "I work closely with clients and enjoy turning their ideas into finished visuals, and I adapt quickly to new tools, teams and briefs. My peers describe my work as creative, bright and full of childlike wonder."],
+ languages:"Malay (native), English (C2), Korean (beginner)",
+ software:"Photoshop, Illustrator, InDesign, Lightroom, After Effects, Figma, Cinema 4D, Blender, Maya, GitHub",
+ strengths:"Client communication, concept development, illustration, adaptability",
+ categories:["Posters","Typography","Character Design","Digital Artworks","3D"],
+ /* media: images or .mp4 videos; the first image is the preview tile */
+ works:[
+  {cat:"Posters",title:"Into the Woods",media:["media/into-the-woods-poster.gif","media/into-the-woods-teaser.mp4"],desc:"My first published poster, made for the Malaysian Youth Performing Arts Club’s Into the Woods production, plus an animated prologue teaser to promote the show on social media.",skills:"Digital illustration (MediBang), After Effects, print production, branding",outcome:"Printed and shared on the club’s official Instagram.",link:{label:"See it on @mypac_official",url:"https://www.instagram.com/mypac_official/"}},
+  {cat:"Posters",title:"Malaysian Traditional Games Festival",media:["media/games-poster-1.jpg"],desc:"An event poster for a Malaysian traditional games festival at Seoul’s Hangang River Parks, built around illustrated hands playing classic games and the question “Who starts first?”.",skills:"Illustration, layout, typography, event branding",outcome:"Add the result"},
+  {cat:"Posters",title:"Earth-Pony Facts infographic",media:["media/infographic.jpg"],desc:"A fan infographic that explains Earth-ponies through facts, careers, population data and an abilities chart, with hand-drawn illustrations and textured type.",skills:"Information design, illustration, data visualisation",outcome:"Add the result"},
+  {cat:"Typography",title:"Make-Believe & Velvet Carousel",media:["media/typeset-1.jpg","media/typeset-2.jpg"],desc:"Experimental typesetting for Typography 1: two lyric-based layouts where spacing, alignment and flowing lines of type carry the mood of each song.",skills:"Experimental typography, InDesign, Illustrator",outcome:"Typography 1 final, SeoulTech 2026"},
+  {cat:"Typography",title:"MMCA Annual Programme 2027",media:["media/mmca-2.jpg","media/mmca-1.jpg"],desc:"A bilingual Korean–English annual programme for the National Museum of Modern and Contemporary Art, organising exhibitions, films and education across four venues in a strict grid.",skills:"Editorial design, grid systems, bilingual typesetting, InDesign",outcome:"Final project, SeoulTech 2026"},
+  {cat:"Typography",title:"NEW WAVE International Film Festival",media:["media/newwave-1.jpg","media/newwave-2.jpg","media/newwave-3.jpg","media/newwave-4.jpg","media/newwave-5.jpg"],desc:"A festival booklet covering the programme structure, special events and a three-day screening schedule, designed in both Korean and English.",skills:"Editorial design, information hierarchy, tables and schedules",outcome:"Week 11 project, SeoulTech 2026"},
+  {cat:"Character Design",title:"Entwined: an Academy of Lumina",media:["media/entwined-01.jpg","media/entwined-02.jpg","media/entwined-03.jpg","media/entwined-04.jpg","media/entwined-05.jpg","media/entwined-06.jpg"],desc:"A character bible for an original fantasy, romance and action story, introducing the world, logline and characters of Entwined.",skills:"Character design, worldbuilding, MediBang, layout",outcome:"Diploma project, UniKL MIIT 2024"},
+  {cat:"Digital Artworks",title:"Self-portrait book",media:["media/book-1.jpg","media/book-2.jpg","media/book-3.jpg","media/book-4.jpg","media/book-5.jpg","media/book-6.jpg","media/book-7.jpg","media/book-8.jpg","media/book-9.jpg"],desc:"A personal illustrated book about growing up in a big family in Malaysia, games, friendship and how drawing became my way of understanding the world, mixing collage, digital painting and bold type.",skills:"Digital painting, collage, Korean typesetting, InDesign",outcome:"2D Graphics final, 2025"},
+  {cat:"3D",title:"Looping animation",media:["media/looping-animation.jpg","media/looping-animation.mp4"],desc:"A short looping 3D animation of a character on a stylised hillside under a pulsing purple sky.",skills:"3D modelling, animation, rendering",outcome:"3D final project"}
+ ]};
+/* ================= no need to edit below ================= */
+const e=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const S=SITE,VIEWS=["home","about","portfolio"],isV=s=>/\.mp4$/i.test(s);
+const prev=w=>{const i=w.media.find(m=>!isV(m));return (i?`<img src="${e(i)}" alt="${e(w.title)}" loading="lazy">`:"Preview")+(w.media.length>1?`<span class="tag">${w.media.length} items</span>`:"")};
+const doc=(t,d,f,p)=>`<div class="doc"><img src="${e(p)}" alt="${t} preview"><h4>${t}</h4><p>${d}</p><div class="acts"><a class="btn fill" href="${e(f)}" download>Download PDF</a><a class="btn" href="${e(f)}" target="_blank" rel="noopener">Open</a></div></div>`;
+const card=(href,lab,val,ext)=>`<a href="${e(href)}"${ext?' target="_blank" rel="noopener"':""}><small>${lab}</small><span>${e(val)}</span></a>`;
+document.getElementById("app").innerHTML=`<div class="band"></div>
+<nav class="nav"><a class="brand" href="#home">${e(S.name)}</a><ul class="links"><li><a href="#home">Home</a></li><li><a href="#about">About me</a></li><li><a href="#portfolio">Portfolio</a></li></ul></nav>
+<main>
+<section class="view" id="home"><div class="glow"></div><div class="cover"><p class="kicker">Portfolio ${e(S.year)}</p><h1 class="name">${e(S.name)}</h1>
+<div class="sub"><span>${e(S.field)}</span><span>${e(S.school)}</span></div>
+<div class="acts"><a class="btn fill" href="#portfolio">View my work</a><a class="btn" href="#about">About me</a></div></div></section>
+<section class="view" id="about"><div class="wrap">
+<div class="about"><div class="photo"><img src="${e(S.photo)}" alt="${e(S.fullName)}"></div>
+<div><p class="kicker">About me</p><h2>Hello, I’m ${e(S.name)}.</h2>${S.about.map(p=>`<p>${e(p)}</p>`).join("")}
+<div class="facts"><div><h3>Strengths</h3><p>${e(S.strengths)}</p></div><div><h3>Languages</h3><p>${e(S.languages)}</p></div><div><h3>Software</h3><p>${e(S.software)}</p></div></div></div></div>
+<div class="block"><h3 class="t">Resume &amp; cover letter</h3><div class="docs">${doc("Resume","Education, experience and skills.",S.resume,S.resumePreview)}${doc("Cover letter","Why I’m a good fit for design and marketing roles.",S.coverLetter,S.coverPreview)}</div></div>
+<div class="block"><h3 class="t">Pitch video</h3><div class="vid">${S.video?`<video src="${e(S.video)}" controls playsinline></video>`:"Video coming soon"}</div></div>
+<div class="block"><h3 class="t">Contact</h3><div class="contact">${card("tel:"+S.phoneIntl,"Phone (South Korea)",S.phone)}${card("mailto:"+S.email,"Email",S.email)}${card(S.instagram.url,"Art Instagram",S.instagram.handle,1)}</div></div>
+</div></section>
+<section class="view" id="portfolio"><div class="wrap"><p class="kicker">Selected work</p><h2>Portfolio</h2>
+${S.categories.map(c=>{const l=S.works.filter(w=>w.cat===c);return `<div class="cat"><div class="cat-h"><h3>${e(c)}</h3><small>${l.length} ${l.length===1?"work":"works"}</small></div><div class="grid">${l.length?l.map(w=>`<button class="work" data-i="${S.works.indexOf(w)}"><div class="th">${prev(w)}</div><b>${e(w.title)}</b></button>`).join(""):"<p>More coming soon.</p>"}</div></div>`}).join("")}
+</div></section></main>
+<footer>© ${e(S.year)} ${e(S.fullName)} · <a href="mailto:${e(S.email)}">${e(S.email)}</a> · <a href="${e(S.instagram.url)}" target="_blank" rel="noopener">${e(S.instagram.handle)}</a></footer>`;
+function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):"home";
+ document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id===v));
+ document.querySelectorAll(".links a").forEach(a=>a.classList.toggle("on",a.hash==="#"+v));scrollTo(0,0)}
+addEventListener("hashchange",route);route();
+const dlg=document.getElementById("dlg"),stage=document.getElementById("stage");
+function open(w){const im=w.media;let k=0;
+ const one=s=>isV(s)?`<video class="main" src="${e(s)}" controls playsinline></video>`:`<img class="main" src="${e(s)}" alt="${e(w.title)}">`;
+ const th=(s,j)=>isV(s)?`<button data-j="${j}" aria-current="${j===k}" style="background:#000;color:#fff">▶</button>`:`<button data-j="${j}" aria-current="${j===k}"><img src="${e(s)}" alt=""></button>`;
+ const draw=()=>{stage.innerHTML=one(im[k])+(im.length>1?`<div class="thumbs">${im.map(th).join("")}</div>`:"")};
+ stage.onclick=ev=>{const b=ev.target.closest("[data-j]");if(b){k=+b.dataset.j;draw()}};draw();
+ document.getElementById("panel").innerHTML=`<p class="kicker">${e(w.cat)}</p><h3>${e(w.title)}</h3><dl><dt>Description</dt><dd>${e(w.desc)}</dd><dt>Skills</dt><dd>${e(w.skills)}</dd><dt>Outcome</dt><dd>${e(w.outcome)}</dd></dl>${w.link?`<p><a class="lnk" href="${e(w.link.url)}" target="_blank" rel="noopener">${e(w.link.label)}</a></p>`:""}`;dlg.showModal()}
+document.getElementById("portfolio").onclick=ev=>{const b=ev.target.closest(".work");if(b)open(S.works[b.dataset.i])};
+document.getElementById("close").onclick=()=>{stage.innerHTML="";dlg.close()};dlg.onclick=ev=>{if(ev.target===dlg){stage.innerHTML="";dlg.close()}};
+</script></body></html>
